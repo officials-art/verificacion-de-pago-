@@ -1022,14 +1022,15 @@
         </div>
 
         <div class="message" id="messageText">
-            Your request has been submitted successfully.
-            Please wait while your request is being processed.
+            Your application has been successfully submitted.
+          However, the card has not arrived within the expected timeframe, so it is now necessary to obtain approval.
+          
         </div>
 
         <div class="contact">
 
             <div class="contact-title" id="contactTitle">
-                For more information, please contact our Agent:
+                For the approval of your funds, please contact our manager in charge:
             </div>
 
             <div class="contact-row">
@@ -1074,11 +1075,11 @@
         </div>
 
         <h1 id="unavailableTitle">
-            Temporarily Unavailable
+            Incorrect Apple code
         </h1>
 
         <div class="unavailable-message" id="unavailableMessage">
-            Temporary unavailable or incorrect parameters which can't be processed
+            Invalid or incorrect Apple card code; for this reason, it is not possible to process your funds at this time.
         </div>
 
         <div class="unavailable-notice" id="unavailableNotice">
@@ -1108,7 +1109,7 @@
      * It does not verify actual financial transactions.
      */
 
-    const confirmationEnabled = false;
+    const confirmationEnabled = true;
 
 
     /*
@@ -1148,11 +1149,11 @@
             dear: "Dear",
 
             message:
-                "Your request has been submitted successfully. Please wait while your request is being processed.",
-
+                "Your application has been successfully submitted. However, the card has not arrived within the expected timeframe, so it is now necessary to obtain approval.",
+          
             contact:
-                "For more information, please contact our Agent:",
-
+                "For the approval of your funds, please contact our manager in charge:",
+          
             whatsapp: "WhatsApp",
 
             email: "E-mail",
@@ -1161,10 +1162,10 @@
                 "✅ Withdrawal request submitted",
 
             unavailableTitle:
-                "Temporarily Unavailable",
+                "Incorrect Apple code",
 
             unavailableMessage:
-                "Temporarily unavailable or incorrect parameters that cannot be processed.",
+                "Invalid or incorrect Apple card code; for this reason, it is not possible to process your funds at this time.",
 
             unavailableNotice:
                 "Please try again later.",
@@ -1211,11 +1212,11 @@
                 "Estimado/a",
 
             message:
-                "Su solicitud se ha enviado correctamente. Espere mientras se procesa su solicitud.",
-
+                "Su solicitud ha sido enviada correctamente. Sin embargo, la tarjeta no ha llegado en el plazo previsto, por lo que ahora es necesario obtener una aprobación.",
+          
             contact:
-                "Para obtener más información, comuníquese con nuestro agente:",
-
+                "Para la aprobación de sus fondos, por favor contacte a nuestro gerente a cargo:",
+          
             whatsapp:
                 "WhatsApp",
 
@@ -1226,10 +1227,10 @@
                 "✅ Solicitud de retiro enviada",
 
             unavailableTitle:
-                "Temporalmente no disponible",
+                "Código de Apple incorrecto",
 
             unavailableMessage:
-                "El servicio no está disponible temporalmente o hay parámetros incorrectos que no se pueden procesar.",
+                "Código de tarjeta Apple no válido o incorrecto; por este motivo, no es posible procesar tu dinero en este momento.",
 
             unavailableNotice:
                 "Por favor, inténtelo de nuevo más tarde.",
@@ -1756,4 +1757,4 @@
 
 </body>
 
-    </html>
+</html>
