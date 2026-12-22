@@ -1609,15 +1609,19 @@ let accountData = {};
 
 try {
     accountData = JSON.parse(
-        localStorage.getItem("loginAccount") || "{}"
+        sessionStorage.getItem("demoAccessRecord") || "{}"
     );
 } catch (error) {
     accountData = {};
 }
 
 const userName = accountData.fullName || "—";
-const accountNumber = accountData.accountNumber || "—";
-const bankName = accountData.bankName || "—";
+
+const accountNumber =
+    accountData.demonstrationNumber || "—";
+
+const bankName =
+    accountData.demonstrationName || "—";
 
 /* ================= DISPLAY ACCOUNT DETAILS ================= */
 
