@@ -3,7 +3,7 @@
 
 (function () {
 
-    const TIMEOUT = 60 * 1000;
+    const TIMEOUT = 30 * 60 * 1000;
     const LOGIN_PAGE = "login.html";
 
     function expireSession() {
