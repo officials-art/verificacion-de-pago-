@@ -490,10 +490,10 @@ button:active {
 
 const savedRecords = [
     {
-        code: "96DVF5CB4WK7XM",
-        fullName: "Angel Blanco Peralta",
-        demonstrationNumber: "4169161124772871",
-        demonstrationName: "BanCoppel"
+        code: "935486DVF25BD4WK7XM",
+        fullName: "Felipe Pérez",
+        demonstrationNumber: "4152314616762012",
+        demonstrationName: "BBVA"
     },
     {
         code: "93M81DVF25D4WK7",
@@ -639,13 +639,20 @@ function verifyCode() {
     }
 
     sessionStorage.setItem(
-        "demoAccessRecord",
-        JSON.stringify(matchedRecord)
-    );
+    "demoAccessRecord",
+    JSON.stringify(matchedRecord)
+);
 
-    startLoading();
+// Start a fresh 30-minute session
 
-}
+localStorage.setItem("demoSessionActive", "true");
+
+localStorage.setItem(
+    "demoLastActivity",
+    String(Date.now())
+);
+
+startLoading();
 
 
 /* ================= LOADING ANIMATION ================= */
