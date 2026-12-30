@@ -2,11 +2,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Incoming Transfers</title>
-  
-<script src="session.js"></script>
-  
-<style>
+<title>Incoming Transfers</title><style>
 * {
     box-sizing: border-box;
     margin: 0;
@@ -1263,12 +1259,12 @@ left: 35%;
         <div class="brand-icon">💳</div>
 
         <div class="brand-text">
-            <strong>Transfer Center</strong>
-            <span>Incoming Funds</span>
+            <strong id="brandTitle">Transfer Center</strong>
+<span id="brandSubtitle">Incoming transfer</span>
         </div>
     </div>
 
-    <div class="secure-badge">SECURE</div>
+    <div class="secure-badge" id="secureBadge">SECURE</div>
 </div>
 
 <div class="title-section">
@@ -1641,6 +1637,12 @@ const translations = {
 
     en: {
 
+      brandTitle: "Transfer Center",
+
+brandSubtitle: "Incoming transfer",
+
+secure: "SECURE",
+
         welcome: "Incoming Funds",
 
         description:
@@ -1714,6 +1716,12 @@ confirmNo: "No, cancel"
     },
 
     es: {
+
+      brandTitle: "Centro de transferencias",
+
+brandSubtitle: "Fondos entrantes",
+
+secure: "SEGURO",
 
         welcome:
             "Fondos Entrantes ",
@@ -2029,7 +2037,16 @@ balanceToggle.addEventListener("click", function () {
 document.documentElement.lang =
     language === "es" ? "es" : "en";
 
-document.title = "Incoming Transfers";
+document.getElementById("brandTitle").textContent =
+    t.brandTitle;
+
+document.getElementById("brandSubtitle").textContent =
+    t.brandSubtitle;
+
+document.getElementById("secureBadge").textContent =
+    t.secure;
+  
+  document.title = "Incoming Transfers";
 
 document.getElementById("welcomeTitle").textContent =
     t.welcome;
