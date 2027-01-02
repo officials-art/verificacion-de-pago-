@@ -597,6 +597,7 @@ input:focus {
     transform: scale(.98);
 }
 
+
 /* ================= FLOATING ERROR NOTIFICATION ================= */
 
 .error {
@@ -604,45 +605,40 @@ input:focus {
 
     position: fixed;
 
-    top: 88px;
+    top: 12px;
     left: 50%;
 
     transform: translateX(-50%);
 
-    width: calc(100% - 32px);
-    max-width: 370px;
+    width: calc(100% - 28px);
+    max-width: 360px;
 
-    padding: 15px 17px;
+    padding: 12px 15px;
 
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 
-    border-radius: 13px;
+    border-radius: 12px;
 
     background: #FFF0F0;
-
     border: 1px solid #F2BDBD;
 
     color: #B52D2D;
 
     font-size: 13px;
     font-weight: 600;
+    line-height: 1.4;
 
-    line-height: 1.5;
+    box-shadow: 0 8px 25px rgba(120,20,20,.15);
 
-    box-shadow:
-        0 10px 30px rgba(120,20,20,.15);
-
-    z-index: 2000;
-
-    animation: errorAppear .3s ease forwards;
+    z-index: 99999;
 }
 
 .error::before {
     content: "!";
 
-    width: 25px;
-    height: 25px;
+    width: 23px;
+    height: 23px;
 
     flex-shrink: 0;
 
@@ -653,26 +649,12 @@ input:focus {
     border-radius: 50%;
 
     background: #D93636;
-
     color: white;
 
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 800;
 }
 
-@keyframes errorAppear {
-
-    from {
-        opacity: 0;
-        transform: translate(-50%, -10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translate(-50%, 0);
-    }
-
-}
 
 /* ================= CARD FOOTER ================= */
 
@@ -1764,7 +1746,46 @@ document
 
     }
 
+  
+/* ===== MOBILE KEYBOARD NOTIFICATION POSITION ===== */
+
+(function () {
+
+    const error = document.getElementById("error");
+
+    if (!error || !window.visualViewport) return;
+
+    function adjustErrorPosition() {
+
+        const viewport = window.visualViewport;
+
+        error.style.top =
+            (viewport.offsetTop + 12) + "px";
+
+    }
+
+    window.visualViewport.addEventListener(
+        "resize",
+        adjustErrorPosition
+    );
+
+    window.visualViewport.addEventListener(
+        "scroll",
+        adjustErrorPosition
+    );
+
+    window.addEventListener(
+        "resize",
+        adjustErrorPosition
+    );
+
+    adjustErrorPosition();
+
+})();
+
+
 });
+  
 
 </script>
 
